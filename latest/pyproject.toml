@@ -4,9 +4,10 @@ version = "0.1.0"
 description = "Containerized version of duplicity backup solution."
 authors = ["Werner Beroux"]
 readme = "README.md"
+package-mode = false
 
 [tool.poetry.dependencies]
-python = "^3.11"
+python = ">=3.12,<3.16"
 duplicity = "*"
 fasteners = "*"
 future = "*"
@@ -24,6 +25,10 @@ gdata = "*"
 jottalib = "*"
 pydrive = "*"
 pyrax = "*"
+# Not used directly: keep pyrax's OpenStack dependencies off releases that are
+# vulnerable (oslo-utils) or Python 2 only (python-novaclient).
+oslo-utils = ">=4.10.1"
+python-novaclient = ">=9"
 python-swiftclient = "*"
 requests_oauthlib = "*"
 

@@ -1,4 +1,4 @@
-FROM alpine:3.19
+FROM alpine:3.25
 
 ENV HOME=/home/duplicity
 

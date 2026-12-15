@@ -1,5 +1,5 @@
 # https://hub.docker.com/_/alpine
-FROM alpine:3.19
+FROM alpine:3.25
 
 ENV HOME=/home/duplicity
 
@@ -53,5 +53,5 @@ USER duplicity
 # Brief check that it works.
 RUN poetry run duplicity --version
 
-ENTRYPOINT ["poetry", "shell"]
+ENTRYPOINT ["poetry", "--project", "/", "run"]
 CMD ["duplicity"]
